@@ -27,7 +27,7 @@ Built with Python. Driven by innovation.
 
 <br>
 
-`VERSION 0.1.0` &nbsp; // &nbsp; `DEVELOPMENT BRANCH`
+
 
 </div>
 
