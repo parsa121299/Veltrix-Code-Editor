@@ -1,2 +1,1 @@
-# Veltrix-Code-Editor
-Code Beyond Limits
+#V E L T R I X
