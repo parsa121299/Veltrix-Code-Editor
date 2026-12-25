@@ -10,7 +10,7 @@
 
 **A next-generation development environment.**
 
-Built with Python. Driven by innovation.
+Built with Python and Web. Driven by innovation.
 
 <br>
 
