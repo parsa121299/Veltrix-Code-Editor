@@ -21,10 +21,12 @@ VELTRIX is an independent, lightweight code-editor project. This repository now 
 
 No build step or package installation is required.
 
-1. Open `index.html` in a modern browser.
-2. Keep an internet connection available so Monaco Editor can load from its CDN.
-3. Use **New** or **Open** to start editing.
-4. Use **Save** or `Ctrl+S` to download the current file.
+1. Open a terminal in the VELTRIX project folder.
+2. Start a local web server with `py -m http.server 8000` on Windows, or `python -m http.server 8000` on macOS/Linux.
+3. Open `http://localhost:8000` in a modern browser. Do not open the page directly with `file://`; Monaco needs a web-server origin for its workers.
+4. Keep an internet connection available so Monaco Editor can load from its CDN.
+5. Use **New** or **Open** to start editing.
+6. Use **Save** or `Ctrl+S` to download the current file.
 
 ## Project structure
 
