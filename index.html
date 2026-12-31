@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>VELTRIX — Code Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">V</span><span>VELTRIX</span><small>CODE WORKSPACE</small></a>
+      <div class="top-actions">
+        <button id="newFile" class="tool-button">＋ New</button>
+        <button id="openFile" class="tool-button">↥ Open</button>
+        <button id="saveFile" class="tool-button primary">↓ Save</button>
+        <button id="themeToggle" class="tool-button">◐ Theme</button>
+      </div>
+      <input id="filePicker" type="file" hidden>
+    </header>
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="side-heading">EXPLORER <span>•••</span></div>
+        <div class="project-label"><span>▾</span> VELTRIX WORKSPACE</div>
+        <div id="fileList" class="file-list"></div>
+        <div class="side-note"><b>TIP</b><p>Create a file, open existing code, or save your work locally.</p></div>
+      </aside>
+      <section class="editor-area">
+        <div id="tabs" class="tabs"></div>
+        <div class="editor-toolbar"><span id="currentName">welcome.py</span><span id="editorState">READY</span></div>
+        <div id="editor"></div>
+        <footer class="statusbar"><span>◆ VELTRIX</span><span id="languageStatus">Python</span><span id="cursorStatus">Ln 1, Col 1</span><span>UTF-8</span><span>Spaces: 4</span></footer>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
