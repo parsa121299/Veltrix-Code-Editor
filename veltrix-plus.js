@@ -196,7 +196,7 @@
     });
     window.monaco.languages.html.htmlDefaults.setDiagnosticsOptions({
       validate: true,
-      lint: { htmlhas lang: "warning", tabindex: "warning" }
+      lint: { "html-has-lang": "warning", "img-alt": "warning" }
     });
     window.monaco.languages.css.cssDefaults.setDiagnosticsOptions({
       validate: true,
