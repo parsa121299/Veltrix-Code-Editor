@@ -21,8 +21,8 @@
       <input id="filePicker" type="file" hidden>
     </header>
     <main class="workspace">
-      <aside class="sidebar">
-        <div class="side-heading">EXPLORER <span>•••</span></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="side-heading"><span>EXPLORER</span><button id="closeExplorer" class="side-close" type="button" aria-label="Close explorer">×</button></div>
         <div class="project-label"><span>▾</span> VELTRIX WORKSPACE</div>
         <div id="fileList" class="file-list"></div>
         <div class="side-note"><b>TIP</b><p>Create a file, open existing code, or save your work locally.</p></div>
@@ -34,6 +34,7 @@
         <footer class="statusbar"><span>◆ VELTRIX</span><span id="languageStatus">Python</span><span id="cursorStatus">Ln 1, Col 1</span><span>UTF-8</span><span>Spaces: 4</span></footer>
       </section>
     </main>
+    <button id="mobileBackdrop" class="mobile-backdrop" type="button" aria-label="Close explorer"></button>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
   <script src="app.js"></script>
