@@ -1,0 +1,12 @@
+{
+  "name": "veltrix-code-editor",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A lightweight browser-based code workspace powered by Monaco Editor.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
