@@ -1,12 +1,13 @@
 {
-  "name": "veltrix-code-editor",
-  "version": "0.2.0",
+  "name": "veltrix-code-workbench",
+  "version": "1.0.0",
   "private": true,
-  "description": "A lightweight browser-based code workspace powered by Monaco Editor.",
+  "description": "An offline-first VS Code-inspired workbench powered by Monaco Editor.",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --target ES2022 --module ES2022 --moduleResolution Bundler --lib ES2022,DOM --skipLibCheck --outDir dist src/main.ts"
   },
   "devDependencies": {
-    "typescript": "^5.8.3"
+    "typescript": "5.8.3"
   }
 }
