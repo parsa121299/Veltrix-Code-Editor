@@ -1,51 +1,210 @@
 (() => {
   const waitForEditor = () => {
-    if (!window.VELTRIX || !window.VELTRIX.editor || !window.monaco) { setTimeout(waitForEditor, 250); return; }
+    if (!window.VELTRIX || !window.VELTRIX.editor || !window.monaco) {
+      window.addEventListener("veltrix:ready", waitForEditor, { once: true });
+      return;
+    }
     init();
   };
+
   function init() {
-    const api=window.VELTRIX, editor=api.editor, top=document.querySelector(".top-actions");
-    if(!top || document.getElementById("vxCommand"))return;
-    const addButton=(id,label,title,fn)=>{const b=document.createElement("button");b.id=id;b.className="tool-button";b.textContent=label;b.title=title;b.addEventListener("click",fn);top.append(b);return b;};
-    const problems=document.createElement("section");problems.id="vxProblems";problems.className="vx-problems";problems.hidden=true;
-    problems.innerHTML='<div class="vx-problem-head"><b>PROBLEMS</b><button type="button" aria-label="Close">×</button></div><div class="vx-problem-list"></div>';
+    const api = window.VELTRIX;
+    const editor = api.editor;
+    const top = document.querySelector(".top-actions");
+    if (!top || document.getElementById("vxCommand")) return;
+
+    const problems = document.createElement("section");
+    problems.id = "vxProblems";
+    problems.className = "vx-problems";
+    problems.hidden = true;
+    problems.innerHTML = '<div class="vx-problem-head"><b>PROBLEMS</b><button type="button" aria-label="Close">×</button></div><div class="vx-problem-list"></div>';
     document.querySelector(".editor-area").append(problems);
-    problems.querySelector("button").addEventListener("click",()=>problems.hidden=true);
-    const showProblems=()=>{const list=problems.querySelector(".vx-problem-list");list.replaceChildren();const markers=window.monaco.editor.getModelMarkers({});if(!markers.length){const p=document.createElement("p");p.textContent="No problems detected by the TypeScript/JavaScript language service.";list.append(p);}markers.forEach(m=>{const row=document.createElement("button");row.className="vx-problem";row.textContent=(m.severity===8?"Error":"Warning")+" · "+m.message+" — Ln "+m.startLineNumber;row.addEventListener("click",()=>{const model=window.monaco.editor.getModel(m.resource);if(model){editor.setModel(model);editor.setPosition({lineNumber:m.startLineNumber,column:m.startColumn});editor.revealLineInCenter(m.startLineNumber);}});list.append(row);});problems.hidden=false;};
-    const palette=document.createElement("div");palette.id="vxPalette";palette.className="vx-overlay";palette.hidden=true;palette.innerHTML='<div class="vx-dialog"><input type="search" placeholder="Type a command or file name…"><div class="vx-options"></div><small>Esc to close · ↑ ↓ to navigate · Enter to run</small></div>';document.body.append(palette);
-    const input=palette.querySelector("input"),options=palette.querySelector(".vx-options");
-    const commands=[
-      ["Format Document",()=>editor.getAction("editor.action.formatDocument")?.run()],
-      ["Show Problems",showProblems],
-      ["Toggle Minimap",()=>{const o=editor.getOptions();editor.updateOptions({minimap:{enabled:!o.get( window.monaco.editor.EditorOption.minimap).enabled}});}],
-      ["New TypeScript File",()=>api.createFile("untitled.ts","const greeting: string = 'Hello, TypeScript';\nconsole.log(greeting);")],
-      ["New JavaScript File",()=>api.createFile("untitled.js","console.log('Hello, JavaScript');")],
-      ["Close Active Tab",()=>closeActive()],
-      ["Save Active File",()=>api.save()]
+    problems.querySelector("button").addEventListener("click", () => problems.hidden = true);
+
+    const showProblems = () => {
+      const list = problems.querySelector(".vx-problem-list");
+      list.replaceChildren();
+      const markers = window.monaco.editor.getModelMarkers({});
+      if (!markers.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "No problems detected by the enabled language services.";
+        list.append(empty);
+      }
+      markers.forEach(marker => {
+        const row = document.createElement("button");
+        row.className = "vx-problem";
+        const severity = marker.severity === 8 ? "Error" : marker.severity === 4 ? "Warning" : "Info";
+        const file = window.monaco.editor.getModel(marker.resource);
+        const fileName = file?.uri?.path?.split("/").pop() || "document";
+        row.textContent = severity + " · " + fileName + " · " + marker.message + " — Ln " + marker.startLineNumber;
+        row.addEventListener("click", () => {
+          if (!file) return;
+          const target = api.models.find(item => item.model === file);
+          if (target) api.setActive(target.id);
+          editor.setPosition({ lineNumber: marker.startLineNumber, column: marker.startColumn });
+          editor.revealLineInCenter(marker.startLineNumber);
+          editor.focus();
+        });
+        list.append(row);
+      });
+      problems.hidden = false;
+    };
+
+    const palette = document.createElement("div");
+    palette.id = "vxPalette";
+    palette.className = "vx-overlay";
+    palette.hidden = true;
+    palette.innerHTML = '<div class="vx-dialog"><input type="search" placeholder="Type a command or file name…"><div class="vx-options"></div><small>Esc to close · ↑ ↓ to navigate · Enter to run</small></div>';
+    document.body.append(palette);
+    const input = palette.querySelector("input");
+    const options = palette.querySelector(".vx-options");
+    const commands = [
+      ["Format Document", () => editor.getAction("editor.action.formatDocument")?.run()],
+      ["Show Problems", showProblems],
+      ["Toggle Minimap", () => {
+        const key = window.monaco.editor.EditorOption.minimap;
+        editor.updateOptions({ minimap: { enabled: !editor.getOptions().get(key).enabled } });
+      }],
+      ["New HTML File", () => api.createFile("index.html", "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>VELTRIX App</title>\n</head>\n<body>\n  <h1>Hello, web!</h1>\n</body>\n</html>")],
+      ["New CSS File", () => api.createFile("styles.css", "body {\n  font-family: system-ui, sans-serif;\n}\n")],
+      ["New JavaScript File", () => api.createFile("app.js", "console.log('Hello from VELTRIX');\n")],
+      ["New TypeScript File", () => api.createFile("app.ts", "const greeting: string = 'Hello, TypeScript';\nconsole.log(greeting);\n")],
+      ["Close Active Tab", closeActive],
+      ["Save Active File", () => api.save()]
     ];
-    function closeActive(){const item=api.active;if(!item)return;const all=api.models;const idx=all.findIndex(x=>x.id===item.id);item.model.dispose();all.splice(idx,1);if(all.length)api.setActive(all[Math.max(0,idx-1)].id);else api.createFile("welcome.ts","// Start coding…");}
-    function renderOptions(q=""){options.replaceChildren();const term=q.toLowerCase();const rows=[...commands.map(([name,run])=>({name,run,type:"command"})),...api.models.map(item=>({name:item.name,run:()=>api.setActive(item.id),type:"file"}))].filter(x=>x.name.toLowerCase().includes(term));rows.forEach((row,i)=>{const b=document.createElement("button");b.className="vx-option";b.textContent=(row.type==="file"?"▤ ":"⌘ ")+row.name;b.addEventListener("click",()=>{palette.hidden=true;row.run();});options.append(b);if(i===0)b.classList.add("selected");});}
-    function openPalette(query=""){palette.hidden=false;input.value=query;renderOptions(query);input.focus();}
-    input.addEventListener("input",()=>renderOptions(input.value));
-    input.addEventListener("keydown",e=>{if(e.key==="Escape"){palette.hidden=true;}if(e.key==="Enter")options.querySelector(".vx-option")?.click();});
-    palette.addEventListener("click",e=>{if(e.target===palette)palette.hidden=true;});
-    addButton("vxCommand","⌘ Command","Command palette (Ctrl+Shift+P)",()=>openPalette());
-    addButton("vxProblemsButton","⚠ Problems","Show editor diagnostics",showProblems);
-    addButton("vxFormat","⇥ Format","Format current document",()=>editor.getAction("editor.action.formatDocument")?.run());
-    addButton("vxMinimap","▥ Minimap","Toggle minimap",()=>{const key=window.monaco.editor.EditorOption.minimap;editor.updateOptions({minimap:{enabled:!editor.getOptions().get(key).enabled}});});
-    const status=document.querySelector(".statusbar");const badge=document.createElement("span");badge.id="vxProblemCount";badge.textContent="0 Problems";status.append(badge);
-    const update=()=>{const markers=window.monaco.editor.getModelMarkers({});badge.textContent=markers.length+" Problems";};
-    window.monaco.editor.onDidChangeMarkers(update);update();
-    document.addEventListener("keydown",e=>{
-      if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="p"){e.preventDefault();openPalette();}
-      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="p"&&!e.shiftKey){e.preventDefault();openPalette();}
-      if(e.key==="Escape"&&!palette.hidden)palette.hidden=true;
+
+    function closeActive() {
+      const item = api.active;
+      if (!item) return;
+      if (item.dirty && !confirm("This file has unsaved changes. Close it?")) return;
+      const all = api.models;
+      const index = all.findIndex(file => file.id === item.id);
+      item.model.dispose();
+      all.splice(index, 1);
+      if (all.length) api.setActive(all[Math.max(0, index - 1)].id);
+      else api.createFile("welcome.html", "<h1>Start coding in VELTRIX</h1>");
+    }
+
+    let selectedIndex = 0;
+    function renderOptions(query = "") {
+      options.replaceChildren();
+      const term = query.toLocaleLowerCase();
+      const rows = [
+        ...commands.map(([name, run]) => ({ name, run, type: "command" })),
+        ...api.models.map(item => ({ name: item.name, run: () => api.setActive(item.id), type: "file" }))
+      ].filter(row => row.name.toLocaleLowerCase().includes(term));
+      selectedIndex = 0;
+      rows.forEach((row, index) => {
+        const button = document.createElement("button");
+        button.className = "vx-option" + (index === selectedIndex ? " selected" : "");
+        button.textContent = (row.type === "file" ? "▤ " : "⌘ ") + row.name;
+        button.addEventListener("click", () => {
+          palette.hidden = true;
+          row.run();
+        });
+        options.append(button);
+      });
+    }
+
+    function selectOption(direction) {
+      const rows = [...options.querySelectorAll(".vx-option")];
+      if (!rows.length) return;
+      selectedIndex = (selectedIndex + direction + rows.length) % rows.length;
+      rows.forEach((row, index) => row.classList.toggle("selected", index === selectedIndex));
+      rows[selectedIndex].scrollIntoView({ block: "nearest" });
+    }
+
+    function openPalette(query = "") {
+      palette.hidden = false;
+      input.value = query;
+      renderOptions(query);
+      input.focus();
+      input.select();
+    }
+
+    input.addEventListener("input", () => renderOptions(input.value));
+    input.addEventListener("keydown", event => {
+      if (event.key === "Escape") palette.hidden = true;
+      if (event.key === "ArrowDown") { event.preventDefault(); selectOption(1); }
+      if (event.key === "ArrowUp") { event.preventDefault(); selectOption(-1); }
+      if (event.key === "Enter") options.querySelectorAll(".vx-option")[selectedIndex]?.click();
     });
-    // TypeScript and JavaScript use Monaco's bundled language service for editor diagnostics.
-    window.monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({noSemanticValidation:false,noSyntaxValidation:false});
-    window.monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({noSemanticValidation:false,noSyntaxValidation:false});
-    window.monaco.languages.typescript.typescriptDefaults.setCompilerOptions({target:window.monaco.languages.typescript.ScriptTarget.ES2020,allowNonTsExtensions:true,strict:true});
-    api.notify("VELTRIX Pro tools enabled");
+    palette.addEventListener("click", event => {
+      if (event.target === palette) palette.hidden = true;
+    });
+
+    const addButton = (id, label, title, handler) => {
+      const button = document.createElement("button");
+      button.id = id;
+      button.type = "button";
+      button.className = "tool-button";
+      button.textContent = label;
+      button.title = title;
+      button.addEventListener("click", handler);
+      top.append(button);
+      return button;
+    };
+
+    addButton("vxCommand", "⌘ Command", "Command palette (Ctrl+Shift+P)", () => openPalette());
+    addButton("vxProblemsButton", "⚠ Problems", "Show diagnostics from all open files", showProblems);
+    addButton("vxFormat", "⇥ Format", "Format current document", () => editor.getAction("editor.action.formatDocument")?.run());
+    addButton("vxMinimap", "▥ Minimap", "Toggle minimap", () => {
+      const key = window.monaco.editor.EditorOption.minimap;
+      editor.updateOptions({ minimap: { enabled: !editor.getOptions().get(key).enabled } });
+    });
+
+    const status = document.querySelector(".statusbar");
+    const badge = document.createElement("span");
+    badge.id = "vxProblemCount";
+    badge.textContent = "0 Problems";
+    status.append(badge);
+    const updateCount = () => {
+      const markers = window.monaco.editor.getModelMarkers({});
+      const errors = markers.filter(marker => marker.severity === 8).length;
+      const warnings = markers.filter(marker => marker.severity === 4).length;
+      badge.textContent = errors + " Errors · " + warnings + " Warnings";
+    };
+    window.monaco.editor.onDidChangeMarkers(updateCount);
+    updateCount();
+
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "p") {
+        event.preventDefault();
+        openPalette();
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "p" && !event.shiftKey) {
+        event.preventDefault();
+        openPalette();
+      }
+      if (event.key === "Escape" && !palette.hidden) palette.hidden = true;
+    });
+
+    // Monaco ships browser language services for HTML, CSS, JavaScript and TypeScript.
+    window.monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({
+      noSemanticValidation: false,
+      noSyntaxValidation: false
+    });
+    window.monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({
+      noSemanticValidation: false,
+      noSyntaxValidation: false
+    });
+    window.monaco.languages.typescript.typescriptDefaults.setCompilerOptions({
+      target: window.monaco.languages.typescript.ScriptTarget.ES2020,
+      allowNonTsExtensions: true,
+      strict: true,
+      jsx: window.monaco.languages.typescript.JsxEmit.React
+    });
+    window.monaco.languages.html.htmlDefaults.setDiagnosticsOptions({
+      validate: true,
+      lint: { htmlhas lang: "warning", tabindex: "warning" }
+    });
+    window.monaco.languages.css.cssDefaults.setDiagnosticsOptions({
+      validate: true,
+      lint: { unknownProperties: "warning", duplicateProperties: "warning" }
+    });
+
+    api.notify("VELTRIX web tools ready");
   }
+
   waitForEditor();
 })();

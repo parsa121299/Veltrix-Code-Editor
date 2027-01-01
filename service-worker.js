@@ -1,6 +1,6 @@
 "use strict";
 importScripts("./precache-manifest.js");
-const CACHE_NAME="veltrix-offline-v2";
+const CACHE_NAME="veltrix-offline-v3";
 const BASE=new URL("./",self.registration.scope);
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{

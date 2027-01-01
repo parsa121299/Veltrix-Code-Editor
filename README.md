@@ -18,14 +18,19 @@ The first visit still needs a connection so the browser can download the site. O
 ## Features
 
 - Monaco Editor bundled locally, including its AMD loader, language services, workers, and editor assets
-- Service-worker precaching of the full editor runtime for offline use
+- Browser language support for HTML, CSS, JavaScript, TypeScript, JSON, Python, C, C++, Makefiles, CMake, Java, SQL, and Markdown
+- HTML/CSS/JavaScript live preview inside a sandboxed iframe
+- Preview console that captures JavaScript log, info, warning, error, uncaught exception, and rejected-promise messages
 - Multi-file tabs, local file open/save, and browser workspace recovery
-- Syntax highlighting for Python, JavaScript, TypeScript, C, C++, Makefiles, CMake, HTML, CSS, JSON, Java, SQL, and more
 - Responsive mobile Explorer with touch-friendly controls
 - Locally rendered file glyphs and six editor themes
 - Editor settings for font size, tab size, word wrap, and minimap
-- Rename, duplicate, close, command palette, formatting action, and diagnostics
+- Rename, duplicate, close, command palette with keyboard navigation, formatting action, and diagnostics across open models
 - C++ starter workspace with Makefile and coordinated VS Code tasks, launch, IntelliSense, and extension recommendations
+
+## Browser preview and execution limits
+
+HTML, CSS, and JavaScript previews run in a sandboxed browser frame. The preview can display browser output and console messages, but it is not a replacement for a full local development server. Python and native C/C++ execution require a compatible runtime outside this static browser page. Browser-based Monaco language support provides editing and diagnostics; it does not install operating-system compilers or Node.js.
 
 ## C++ project starter
 

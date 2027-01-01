@@ -18,7 +18,7 @@
         <button id="newFile" class="tool-button">＋ New</button>
         <button id="openFile" class="tool-button">↥ Open</button>
         <button id="saveFile" class="tool-button primary">↓ Save</button>
-        <button id="runCode" class="tool-button run-button" title="Run HTML, CSS or JavaScript in a preview">▶ Run</button>
+        <button id="runCode" class="tool-button run-button" title="Run HTML, CSS or JavaScript in a sandboxed preview">▶ Run</button>
         <button id="themeToggle" class="tool-button">◐ Theme</button>
       </div>
       <input id="filePicker" class="file-picker" type="file" multiple>
@@ -35,8 +35,12 @@
         <div class="editor-toolbar"><span id="currentName">welcome.py</span><span id="editorState">READY</span></div>
         <div id="editor"></div>
         <section id="runPanel" class="run-panel" hidden>
-          <div class="run-head"><strong>LIVE PREVIEW</strong><span id="runMessage">Browser preview</span><button id="closeRun" type="button" aria-label="Close preview">×</button></div>
+          <div class="run-head"><strong>LIVE PREVIEW</strong><span id="runMessage">Browser preview</span><button id="runRefresh" type="button" title="Run again">↻</button><button id="runClear" type="button" title="Clear console">Clear</button><button id="closeRun" type="button" aria-label="Close preview">×</button></div>
           <iframe id="runFrame" title="VELTRIX code preview" sandbox="allow-scripts"></iframe>
+          <section class="preview-console" aria-label="Preview console">
+            <div class="preview-console-head"><strong>CONSOLE</strong><span id="consoleCount">0 messages</span></div>
+            <div id="previewConsole" class="preview-console-output" role="log" aria-live="polite"><p class="console-empty">Run a web file to see console output and runtime errors.</p></div>
+          </section>
         </section>
         <footer class="statusbar"><span>◆ VELTRIX</span><span id="languageStatus">Python</span><span id="cursorStatus">Ln 1, Col 1</span><span>UTF-8</span><span>Spaces: 4</span><span id="offlineStatus">OFFLINE CHECK</span></footer>
       </section>
