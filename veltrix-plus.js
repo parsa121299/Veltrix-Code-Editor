@@ -65,8 +65,8 @@
         const key = window.monaco.editor.EditorOption.minimap;
         editor.updateOptions({ minimap: { enabled: !editor.getOptions().get(key).enabled } });
       }],
-      ["New HTML File", () => api.createFile("index.html", "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>VELTRIX App</title>\n</head>\n<body>\n  <h1>Hello, web!</h1>\n</body>\n</html>")],
-      ["New CSS File", () => api.createFile("styles.css", "body {\n  font-family: system-ui, sans-serif;\n}\n")],
+      ["New Python File", () => api.createFile("main.py", "# Python 3\\n\\ndef main():\\n    print(\\"Hello from VELTRIX!\\")\\n\\nif __name__ == \\"__main__\\":\\n    main()\\n")],\n      ["New HTML File", () => api.createFile("index.html", "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>VELTRIX App</title>\n</head>\n<body>\n  <h1>Hello, web!</h1>\n</body>\n</html>")],
+      ["New JSON File", () => api.createFile("data.json", "{\\n  \\"name\\": \\"VELTRIX\\"\\n}\\n")],\n      ["New Markdown File", () => api.createFile("README.md", "# Project\\n\\nWrite your notes here.\\n")],\n      ["New CSS File", () => api.createFile("styles.css", "body {\n  font-family: system-ui, sans-serif;\n}\n")],
       ["New JavaScript File", () => api.createFile("app.js", "console.log('Hello from VELTRIX');\n")],
       ["New TypeScript File", () => api.createFile("app.ts", "const greeting: string = 'Hello, TypeScript';\nconsole.log(greeting);\n")],
       ["Close Active Tab", closeActive],
@@ -178,6 +178,27 @@
       }
       if (event.key === "Escape" && !palette.hidden) palette.hidden = true;
     });
+
+    // Python is available as a first-class editing language in Monaco.
+    // Monaco provides tokenization and editor basics; full Python IntelliSense/runtime is a separate integration.
+    if (!window.__veltrixPythonSnippets) {
+      window.__veltrixPythonSnippets = true;
+      window.monaco.languages.registerCompletionItemProvider("python", {
+        provideCompletionItems(model, position) {
+          const word = model.getWordUntilPosition(position);
+          const range = { startLineNumber: position.lineNumber, endLineNumber: position.lineNumber, startColumn: word.startColumn, endColumn: word.endColumn };
+          const snippets = [
+            ["print", "print(${1:value})", "Print a value"],
+            ["def", "def ${1:function_name}(${2}):\\n    ${3:pass}", "Define a function"],
+            ["class", "class ${1:ClassName}:\\n    def __init__(self):\\n        ${2:pass}", "Define a class"],
+            ["for", "for ${1:item} in ${2:items}:\\n    ${3:pass}", "For loop"],
+            ["ifmain", "if __name__ == \"__main__\":\\n    ${1:main()}", "Main module guard"],
+            ["with", "with open(${1:'file.txt'}, ${2:'r'}, encoding='utf-8') as ${3:file}:\\n    ${4:content = file.read()}", "Open a file safely"]
+          ];
+          return { suggestions: snippets.map(([label, insertText, detail]) => ({ label, kind: window.monaco.languages.CompletionItemKind.Snippet, insertText, insertTextRules: window.monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet, detail, range })) };
+        }
+      });
+    }
 
     // Monaco ships browser language services for HTML, CSS, JavaScript and TypeScript.
     window.monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({

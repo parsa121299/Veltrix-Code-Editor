@@ -12,36 +12,48 @@
 <body>
   <div class="app">
     <header class="topbar">
-      <a class="brand" href="#"><span class="brand-icon">V</span><span>VELTRIX</span><small>CODE WORKSPACE</small></a>
-      <div class="top-actions">
-        <button id="mobileExplorerToggle" class="tool-button" aria-expanded="false">☰ Explorer</button>
-        <button id="newFile" class="tool-button">＋ New</button>
-        <button id="openFile" class="tool-button">↥ Open</button>
-        <button id="saveFile" class="tool-button primary">↓ Save</button>
-        <button id="runCode" class="tool-button run-button" title="Run HTML, CSS or JavaScript in a sandboxed preview">▶ Run</button>
-        <button id="themeToggle" class="tool-button">◐ Theme</button>
+      <div class="menubar">
+        <a class="brand" href="#"><span class="brand-icon">V</span><span>VELTRIX</span></a>
+        <nav class="app-menu" aria-label="Application menu">
+          <button type="button" data-menu="File">File</button><button type="button" data-menu="Edit">Edit</button><button type="button" data-menu="Selection">Selection</button><button type="button" data-menu="View">View</button><button type="button" data-menu="Go">Go</button><button type="button" data-menu="Run">Run</button><button type="button" data-menu="Terminal">Terminal</button><button type="button" data-menu="Help">Help</button>
+        </nav>
+        <div class="window-title">VELTRIX — Code Editor</div>
+        <div class="top-actions">
+          <button id="mobileExplorerToggle" class="tool-button" aria-expanded="false" title="Explorer">☰</button>
+          <button id="newFile" class="tool-button" title="New File">＋</button>
+          <button id="openFile" class="tool-button" title="Open File">↥</button>
+          <button id="saveFile" class="tool-button" title="Save">↓</button>
+          <button id="runCode" class="tool-button run-button" title="Run web file">▶ Run</button>
+        </div>
+        <input id="filePicker" class="file-picker" type="file" multiple>
       </div>
-      <input id="filePicker" class="file-picker" type="file" multiple>
     </header>
     <main class="workspace">
+      <nav class="activity-bar" aria-label="Activity bar">
+        <button class="activity-item active" data-view="explorer" title="Explorer">▤</button>
+        <button class="activity-item" data-view="search" title="Search">⌕</button>
+        <button class="activity-item" data-view="source" title="Source Control">⑂</button>
+        <button class="activity-item" data-view="extensions" title="Extensions">▦</button>
+        <button class="activity-item" data-view="settings" title="Settings">⚙</button>
+      </nav>
       <aside class="sidebar" id="sidebar">
-        <div class="side-heading"><span>EXPLORER</span><button id="closeExplorer" class="side-close" type="button" aria-label="Close explorer">×</button></div>
+        <div class="side-heading"><span id="sideTitle">EXPLORER</span><button id="closeExplorer" class="side-close" type="button" aria-label="Close explorer">×</button></div>
+        <div class="explorer-actions"><button id="explorerNewFile" title="New File">＋</button><button id="explorerOpenFile" title="Open File">↥</button><button id="explorerRefresh" title="Refresh">↻</button><button id="explorerCollapse" title="Collapse All">⌄</button></div>
         <div class="project-label"><span>▾</span> VELTRIX WORKSPACE</div>
         <div id="fileList" class="file-list"></div>
-        <div class="side-note"><b>TIP</b><p>Open local files, create code, then save or export your workspace.</p></div>
+        <details class="side-section" open><summary>OUTLINE</summary><p>Symbols in the active file</p></details>
+        <details class="side-section"><summary>TIMELINE</summary><p>Local file history is not available yet.</p></details>
       </aside>
       <section class="editor-area">
         <div id="tabs" class="tabs"></div>
-        <div class="editor-toolbar"><span id="currentName">welcome.py</span><span id="editorState">READY</span></div>
+        <div class="breadcrumbs"><span>VELTRIX WORKSPACE</span><span>›</span><span id="currentName">welcome.py</span></div>
         <div id="editor"></div>
         <section id="runPanel" class="run-panel" hidden>
           <div class="run-head"><strong>LIVE PREVIEW</strong><span id="runMessage">Browser preview</span><button id="runRefresh" type="button" title="Run again">↻</button><button id="runClear" type="button" title="Clear console">Clear</button><button id="closeRun" type="button" aria-label="Close preview">×</button></div>
           <iframe id="runFrame" title="VELTRIX code preview" sandbox="allow-scripts"></iframe>
-          <section class="preview-console" aria-label="Preview console">
-            <div class="preview-console-head"><strong>CONSOLE</strong><span id="consoleCount">0 messages</span></div>
-            <div id="previewConsole" class="preview-console-output" role="log" aria-live="polite"><p class="console-empty">Run a web file to see console output and runtime errors.</p></div>
-          </section>
+          <section class="preview-console" aria-label="Preview console"><div class="preview-console-head"><strong>CONSOLE</strong><span id="consoleCount">0 messages</span></div><div id="previewConsole" class="preview-console-output" role="log" aria-live="polite"><p class="console-empty">Run a web file to see console output and runtime errors.</p></div></section>
         </section>
+        <section class="bottom-panel" id="bottomPanel"><div class="bottom-tabs"><button class="selected">PROBLEMS</button><button>OUTPUT</button><button>DEBUG CONSOLE</button><button>TERMINAL</button><button class="bottom-hide" title="Hide panel">⌄</button></div><div class="bottom-content">No problems have been reported in the current workspace.</div></section>
         <footer class="statusbar"><span>◆ VELTRIX</span><span id="languageStatus">Python</span><span id="cursorStatus">Ln 1, Col 1</span><span>UTF-8</span><span>Spaces: 4</span><span id="offlineStatus">OFFLINE CHECK</span></footer>
       </section>
     </main>
