@@ -48,8 +48,12 @@ VELTRIX/
 ├── package.json
 ├── tsconfig.json
 ├── src/
-│   └── types/
-│       └── workspace.ts
+│   ├── types/
+│   │   └── workspace.ts
+│   └── core/
+│       ├── workspace-store.ts
+│       ├── command-registry.ts
+│       └── preferences-store.ts
 ├── .github/workflows/ci.yml
 ├── THIRD_PARTY_NOTICES.md
 ├── README.md
