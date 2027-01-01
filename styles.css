@@ -14,3 +14,28 @@
 /* Sandboxed browser preview and JavaScript console */
 .file-picker{position:fixed;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;pointer-events:none}.run-button{background:#12352f;border-color:#1e6658;color:#a7f3d0}.run-panel{flex:0 0 min(52vh,470px);min-height:260px;border-top:1px solid #2b3c55;background:#0a1220;display:flex;flex-direction:column}.run-panel[hidden]{display:none}.run-head{height:38px;min-height:38px;display:flex;align-items:center;gap:10px;padding:0 12px;color:#dbeafe;font-size:11px;letter-spacing:.6px}.run-head span{color:#8b9ab2;font-weight:400;letter-spacing:0}.run-head button{border:1px solid #344761;border-radius:6px;background:#172338;color:#dbeafe;padding:4px 8px;cursor:pointer}.run-head button:last-child{margin-left:auto;background:transparent;border:0;font-size:20px}#runFrame{border:0;width:100%;height:55%;min-height:130px;background:#fff;flex:1}.preview-console{height:120px;min-height:90px;display:flex;flex-direction:column;border-top:1px solid #26364c;background:#080f1c;color:#dbe6f6}.preview-console-head{height:27px;min-height:27px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;letter-spacing:1px;color:#91a4bd}.preview-console-head span{font-weight:400;letter-spacing:0}.preview-console-output{overflow:auto;padding:5px 10px;font:12px/1.5 "Cascadia Code",Consolas,monospace}.console-line{display:flex;gap:10px;padding:3px 2px;border-bottom:1px solid #1a283a;white-space:pre-wrap;overflow-wrap:anywhere}.console-level{flex:0 0 48px;color:#7dd3fc;font-size:10px;font-weight:800}.console-warn .console-level{color:#fbbf24}.console-error .console-level{color:#f87171}.console-text{min-width:0}.console-empty{margin:4px;color:#64748b;font:12px system-ui,sans-serif}
 @media(max-width:720px){.run-panel{flex-basis:48vh;min-height:270px}.run-head{gap:6px;padding:0 7px}.run-head button{padding:5px 6px;font-size:10px}.preview-console{height:115px}.top-actions .run-button{background:#12352f}}
+
+/* VS Code-inspired editor chrome and tab controls */
+.tabs{height:40px;min-height:40px;align-items:stretch;scrollbar-width:thin;background:#181818;border-bottom:1px solid #303030}
+.tab{position:relative;flex:0 0 auto;min-width:118px;max-width:230px;height:40px;gap:8px;padding:0 8px 0 12px;border-right:1px solid #252525;background:#181818;color:#9da3ad;font-size:13px;transition:background .12s,color .12s}
+.tab:hover{background:#202020;color:#e6e6e6}
+.tab.active{background:#1f1f1f;color:#fff;border-top:1px solid #8b5cf6}
+.tab-file-icon{display:inline-grid;place-items:center;flex:0 0 16px;width:16px;height:16px;font-size:10px;font-weight:800;color:#9da7ff}
+.tab-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.tab-close{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;padding:0;border:0;border-radius:5px;background:transparent;color:#aeb4bf;font:20px/1 "Segoe UI",sans-serif;cursor:pointer;opacity:0;transition:opacity .12s,background .12s}
+.tab:hover .tab-close,.tab.active .tab-close,.tab:focus-within .tab-close{opacity:1}
+.tab-close:hover{background:#343434;color:#fff}
+.tab-dirty{order:2;color:#c5c5c5;font-size:10px;margin-left:auto}
+.tab:has(.tab-dirty) .tab-close{display:none}
+.tab:has(.tab-dirty):hover .tab-close{display:grid}
+.tab:has(.tab-dirty):hover .tab-dirty{display:none}
+.editor-area{background:#1e1e1e}
+.editor-toolbar{background:#1e1e1e;border-bottom:1px solid #292929;color:#9da3ad}
+.sidebar{background:#181818;border-right:1px solid #303030}
+.side-heading{color:#c5c5c5;padding-bottom:16px}
+.project-label{color:#d4d4d4}
+.file-item{color:#c5c5c5;border-radius:3px}
+.file-item.active,.file-item:hover{background:#2a2d2e;color:#fff}
+.file-icon{border-radius:3px;background:#252526}
+.statusbar{background:#6542bd}
+@media(max-width:720px){.tabs{height:40px;min-height:40px}.tab{min-width:112px;padding-left:9px}.tab-close{opacity:1}.tab:has(.tab-dirty) .tab-close{display:grid}.tab:has(.tab-dirty) .tab-dirty{display:none}}
