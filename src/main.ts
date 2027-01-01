@@ -1,4 +1,5 @@
-export {};\ndeclare const monaco: any;
+export {};
+declare const monaco: any;
 declare const require: any;
 declare global { interface Window { MonacoEnvironment: any } }
 
