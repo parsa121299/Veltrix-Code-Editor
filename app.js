@@ -17,8 +17,19 @@ $("#openFile").addEventListener("click",()=>$("#filePicker").click());
 $("#filePicker").addEventListener("change",e=>{openFiles(e.target.files);e.target.value=""});
 $("#saveFile").addEventListener("click",save);
 const explorerToggle=$("#mobileExplorerToggle");
-explorerToggle.addEventListener("click",()=>{const opened=document.body.classList.toggle("sidebar-open");explorerToggle.setAttribute("aria-expanded",String(opened));});
-filesHost.addEventListener("click",()=>{document.body.classList.remove("sidebar-open");explorerToggle.setAttribute("aria-expanded","false");});
+const closeExplorer=$("#closeExplorer");
+const mobileBackdrop=$("#mobileBackdrop");
+function setExplorerOpen(open){
+  document.body.classList.toggle("sidebar-open",open);
+  explorerToggle.setAttribute("aria-expanded",String(open));
+  if(open) closeExplorer.focus();
+  else explorerToggle.focus();
+}
+explorerToggle.addEventListener("click",()=>setExplorerOpen(!document.body.classList.contains("sidebar-open")));
+closeExplorer.addEventListener("click",()=>setExplorerOpen(false));
+mobileBackdrop.addEventListener("click",()=>setExplorerOpen(false));
+filesHost.addEventListener("click",()=>setExplorerOpen(false));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&document.body.classList.contains("sidebar-open"))setExplorerOpen(false);});
 $("#themeToggle").addEventListener("click",()=>{const light=document.body.classList.toggle("light");if(editor)monaco.editor.setTheme(light?"vs":"vs-dark")});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="o"){e.preventDefault();$("#filePicker").click()}});
 window.VELTRIX = { get editor(){return editor;}, get models(){return models;}, get active(){return active();}, setActive, createFile, save, notify };
