@@ -2,7 +2,7 @@ name: Deploy VELTRIX to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, Risk]
   workflow_dispatch:
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
       - name: Assemble offline site
         run: |
           mkdir -p site
-          cp index.html styles.css app.js veltrix-plus.js workspace.js editor-tools.js run.js offline-register.js service-worker.js veltrix-icon.svg manifest.webmanifest site/
+          cp index.html styles.css app.js veltrix-plus.js html-tools.js workspace.js cpp-project.js editor-tools.js run.js offline-register.js service-worker.js veltrix-icon.svg manifest.webmanifest site/
           cp -R vendor site/
           node scripts/generate-offline-manifest.mjs
           touch site/.nojekyll
