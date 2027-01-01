@@ -60,6 +60,18 @@
     <button id="mobileBackdrop" class="mobile-backdrop" type="button" aria-label="Close explorer"></button>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
+  <section id="orientationGate" class="orientation-gate" hidden aria-labelledby="orientationTitle">
+    <div class="orientation-card">
+      <div class="orientation-symbol" aria-hidden="true">↻</div>
+      <h2 id="orientationTitle">VELTRIX works best in landscape</h2>
+      <p>برای فضای کاری بهتر، دستگاه را افقی کنید. می‌توانید چرخش خودکار را امتحان کنید یا فعلاً در حالت عمودی ادامه دهید.</p>
+      <div class="orientation-actions">
+        <button id="requestLandscape" type="button">درخواست حالت افقی</button>
+        <button id="continuePortrait" class="secondary" type="button">ادامه در حالت عمودی</button>
+      </div>
+    </div>
+  </section>
+  <script src="mobile-orientation.js"></script>
   <script src="app.js"></script>
   <script src="veltrix-plus.js"></script>
   <script src="workspace.js"></script>
