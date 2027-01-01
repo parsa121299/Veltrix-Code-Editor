@@ -65,8 +65,11 @@
         const key = window.monaco.editor.EditorOption.minimap;
         editor.updateOptions({ minimap: { enabled: !editor.getOptions().get(key).enabled } });
       }],
-      ["New Python File", () => api.createFile("main.py", "# Python 3\\n\\ndef main():\\n    print(\\"Hello from VELTRIX!\\")\\n\\nif __name__ == \\"__main__\\":\\n    main()\\n")],\n      ["New HTML File", () => api.createFile("index.html", "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>VELTRIX App</title>\n</head>\n<body>\n  <h1>Hello, web!</h1>\n</body>\n</html>")],
-      ["New JSON File", () => api.createFile("data.json", "{\\n  \\"name\\": \\"VELTRIX\\"\\n}\\n")],\n      ["New Markdown File", () => api.createFile("README.md", "# Project\\n\\nWrite your notes here.\\n")],\n      ["New CSS File", () => api.createFile("styles.css", "body {\n  font-family: system-ui, sans-serif;\n}\n")],
+      ["New Python File", () => api.createFile("main.py", "# Python 3\\n\\ndef main():\\n    print(\\"Hello from VELTRIX!\\")\\n\\nif __name__ == \\"__main__\\":\\n    main()\\n")],
+      ["New HTML File", () => api.createFile("index.html", "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>VELTRIX App</title>\n</head>\n<body>\n  <h1>Hello, web!</h1>\n</body>\n</html>")],
+      ["New JSON File", () => api.createFile("data.json", "{\\n  \\"name\\": \\"VELTRIX\\"\\n}\\n")],
+      ["New Markdown File", () => api.createFile("README.md", "# Project\\n\\nWrite your notes here.\\n")],
+      ["New CSS File", () => api.createFile("styles.css", "body {\n  font-family: system-ui, sans-serif;\n}\n")],
       ["New JavaScript File", () => api.createFile("app.js", "console.log('Hello from VELTRIX');\n")],
       ["New TypeScript File", () => api.createFile("app.ts", "const greeting: string = 'Hello, TypeScript';\nconsole.log(greeting);\n")],
       ["Close Active Tab", closeActive],
