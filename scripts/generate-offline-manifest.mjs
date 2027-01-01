@@ -1,7 +1,7 @@
 import { readdir, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 const root="site";
-const files=["index.html","styles.css","app.js","veltrix-plus.js","workspace.js","cpp-project.js","editor-tools.js","offline-register.js","service-worker.js"];
+const files=["index.html","styles.css","app.js","veltrix-plus.js","workspace.js","cpp-project.js","editor-tools.js","run.js","offline-register.js","service-worker.js","veltrix-icon.svg","manifest.webmanifest"];
 async function walk(dir){
   for(const entry of await readdir(dir,{withFileTypes:true})){
     const full=join(dir,entry.name);

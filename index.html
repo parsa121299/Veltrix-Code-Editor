@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18"><meta name="description" content="VELTRIX — offline-ready code workspace">
   <title>VELTRIX — Code Workspace</title>
+  <link rel="icon" href="./veltrix-icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <script src="./vendor/monaco/min/vs/loader.js"></script>
 </head>
@@ -16,21 +18,26 @@
         <button id="newFile" class="tool-button">＋ New</button>
         <button id="openFile" class="tool-button">↥ Open</button>
         <button id="saveFile" class="tool-button primary">↓ Save</button>
+        <button id="runCode" class="tool-button run-button" title="Run HTML, CSS or JavaScript in a preview">▶ Run</button>
         <button id="themeToggle" class="tool-button">◐ Theme</button>
       </div>
-      <input id="filePicker" type="file" hidden>
+      <input id="filePicker" class="file-picker" type="file" multiple>
     </header>
     <main class="workspace">
       <aside class="sidebar" id="sidebar">
         <div class="side-heading"><span>EXPLORER</span><button id="closeExplorer" class="side-close" type="button" aria-label="Close explorer">×</button></div>
         <div class="project-label"><span>▾</span> VELTRIX WORKSPACE</div>
         <div id="fileList" class="file-list"></div>
-        <div class="side-note"><b>TIP</b><p>Create a file, open existing code, or save your work locally.</p></div>
+        <div class="side-note"><b>TIP</b><p>Open local files, create code, then save or export your workspace.</p></div>
       </aside>
       <section class="editor-area">
         <div id="tabs" class="tabs"></div>
         <div class="editor-toolbar"><span id="currentName">welcome.py</span><span id="editorState">READY</span></div>
         <div id="editor"></div>
+        <section id="runPanel" class="run-panel" hidden>
+          <div class="run-head"><strong>LIVE PREVIEW</strong><span id="runMessage">Browser preview</span><button id="closeRun" type="button" aria-label="Close preview">×</button></div>
+          <iframe id="runFrame" title="VELTRIX code preview" sandbox="allow-scripts"></iframe>
+        </section>
         <footer class="statusbar"><span>◆ VELTRIX</span><span id="languageStatus">Python</span><span id="cursorStatus">Ln 1, Col 1</span><span>UTF-8</span><span>Spaces: 4</span><span id="offlineStatus">OFFLINE CHECK</span></footer>
       </section>
     </main>
@@ -42,6 +49,7 @@
   <script src="workspace.js"></script>
   <script src="cpp-project.js"></script>
   <script src="editor-tools.js"></script>
+  <script src="run.js"></script>
   <script src="offline-register.js"></script>
 </body>
 </html>

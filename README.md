@@ -29,7 +29,7 @@ The first visit still needs a connection so the browser can download the site. O
 
 ## C++ project starter
 
-Use **⚡ C++ Project** to create `main.cpp`, `Makefile`, and coordinated `.vscode/` configuration files. Compiling and debugging still require GCC/MinGW-w64, GNU Make, and GDB on the computer running VS Code. The browser editor itself does not compile native programs.
+Use **⚡ C++ Project** to create `main.cpp`, `Makefile`, and coordinated `.vscode/` configuration files. Compiling and debugging still require GCC/MinGW-w64, GNU Make, and GDB on the computer running VS Code. The browser editor itself does not compile native programs. The `.velcode/` folder is Veltrix's renamed configuration folder; VS Code does not automatically read it, so copy its JSON files into `.vscode/` when opening the project directly in VS Code.
 
 ## Development
 

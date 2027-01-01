@@ -57,3 +57,14 @@
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* File picker, preview and installed-app refinements */
+.file-picker{position:fixed;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;pointer-events:none}
+.run-button{background:#12352f;border-color:#1e6658;color:#a7f3d0}
+.run-panel{flex:0 0 min(42vh,360px);min-height:180px;border-top:1px solid #2b3c55;background:#0a1220;display:flex;flex-direction:column}
+.run-panel[hidden]{display:none}
+.run-head{height:38px;display:flex;align-items:center;gap:14px;padding:0 12px;color:#dbeafe;font-size:11px;letter-spacing:.6px}
+.run-head span{color:#8b9ab2;font-weight:400;letter-spacing:0}
+.run-head button{margin-left:auto;border:0;background:transparent;color:#dbeafe;font-size:22px;cursor:pointer}
+#runFrame{border:0;width:100%;height:100%;min-height:140px;background:#fff;flex:1}
+@media(max-width:720px){.run-panel{flex-basis:38vh;min-height:190px}.top-actions .run-button{background:#12352f}}
