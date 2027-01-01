@@ -33,13 +33,16 @@ function render(){
 function save(){const item=active();if(!item)return;const blob=new Blob([item.model.getValue()],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=item.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);item.dirty=false;$("#editorState").textContent="SAVED";render();notify("File saved to your device")}
 function openFiles(files){for(const file of files){const reader=new FileReader();reader.onload=()=>{const item=createFile(file.name,String(reader.result||""));item.dirty=false;render()};reader.onerror=()=>notify("Could not read "+file.name);reader.readAsText(file)}}
 function boot(){
-  require.config({paths:{vs:"https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs"}});
+  const monacoBase=new URL("./vendor/monaco/min/",document.baseURI).href;
+  const workerMain=new URL("./vendor/monaco/min/vs/base/worker/workerMain.js",document.baseURI).href;
+  window.MonacoEnvironment={getWorkerUrl:function(){const source="self.MonacoEnvironment = { baseUrl: "+JSON.stringify(monacoBase)+" }; importScripts("+JSON.stringify(workerMain)+");";return URL.createObjectURL(new Blob([source],{type:"text/javascript"}))}};
+  require.config({paths:{vs:"./vendor/monaco/min/vs"}});
   require(["vs/editor/editor.main"],()=>{
     editor=monaco.editor.create(editorHost,{value:"",language:"python",theme:"vs-dark",automaticLayout:true,fontSize:14,fontFamily:"Cascadia Code, Consolas, monospace",minimap:{enabled:false},scrollBeyondLastLine:false,roundedSelection:true,padding:{top:16},tabSize:4,wordWrap:"on",smoothScrolling:true,mouseWheelZoom:true,renderWhitespace:"selection",cursorBlinking:"smooth",accessibilitySupport:"auto"});
     editor.onDidChangeModelContent(()=>{const item=active();if(item){item.dirty=true;$("#editorState").textContent="UNSAVED";render()}});
     editor.onDidChangeCursorPosition(e=>$("#cursorStatus").textContent="Ln "+e.position.lineNumber+", Col "+e.position.column);
     createFile("welcome.py",welcomeCode);notify("VELTRIX editor is ready");window.dispatchEvent(new Event("veltrix:ready"));
-  },()=>notify("Could not load Monaco. Check your internet connection."));
+  },()=>notify("Local editor files are missing. Reconnect and reload to finish offline setup."));
 }
 $("#newFile").addEventListener("click",()=>{const name=prompt("File name","untitled.py");if(name&&name.trim())createFile(name.trim(),"")});
 $("#openFile").addEventListener("click",()=>$("#filePicker").click());
