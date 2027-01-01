@@ -41,3 +41,19 @@
   .top-actions #vxFormat,.top-actions #vxMinimap{display:inline-flex}
   body.sidebar-open{overflow:hidden}
 }
+
+
+/* VELTRIX 0.3: local file glyphs and touch-friendly controls */
+.file-item{display:flex;align-items:center;gap:9px;min-height:38px}
+.file-item:before{content:none}
+.file-icon{display:inline-grid;place-items:center;flex:0 0 27px;height:24px;border-radius:6px;background:#1b2940;color:#a5b4fc;font-size:10px;font-weight:900;letter-spacing:-.5px}
+.file-item.active .file-icon{background:#3b2b69;color:#ddd6fe}
+@media(max-width:720px){
+  .tool-button{min-height:40px}
+  .file-item{min-height:44px}
+  #editor{min-height:52dvh}
+  .statusbar{padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
