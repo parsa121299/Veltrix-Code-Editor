@@ -18,4 +18,5 @@ $("#filePicker").addEventListener("change",e=>{openFiles(e.target.files);e.targe
 $("#saveFile").addEventListener("click",save);
 $("#themeToggle").addEventListener("click",()=>{const light=document.body.classList.toggle("light");if(editor)monaco.editor.setTheme(light?"vs":"vs-dark")});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="o"){e.preventDefault();$("#filePicker").click()}});
+window.VELTRIX = { get editor(){return editor;}, get models(){return models;}, get active(){return active();}, setActive, createFile, save, notify };
 boot();
