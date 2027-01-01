@@ -2,38 +2,41 @@
 
 **Your code. Your environment. Your rules.**
 
-VELTRIX is an independent, lightweight code-editor project. This repository now contains the first working web-based editor prototype, built around the open-source **Monaco Editor** engine (the editor component also used by Visual Studio Code).
+VELTRIX is an independent, lightweight browser code workspace powered by the open-source Monaco Editor engine. It is not Microsoft's proprietary Visual Studio Code source code.
 
-> VELTRIX does not contain Microsoft's proprietary Visual Studio source code. Monaco Editor is a separate open-source project and is loaded from a CDN; its own license and notices remain applicable.
+## Features
 
-## Current prototype
+- Multi-file tabs, local file open/save, and browser workspace recovery
+- Syntax highlighting for Python, JavaScript, TypeScript, C, C++, Makefiles, CMake, HTML, CSS, JSON, Java, SQL, and more
+- Responsive mobile layout with a slide-in Explorer, backdrop, and touch-friendly toolbars
+- Locally rendered file-type glyphs; no external icon font or icon CDN
+- Six editor themes: Veltrix Dark, Midnight, Forest, Ember, AMOLED Black, and Light
+- Editor settings for font size, tab size, word wrap, and minimap
+- Rename, duplicate, close, command palette, formatting action, and diagnostics
+- C++ starter workspace with a Makefile and coordinated VS Code tasks, launch, IntelliSense, and extension recommendations
+- TypeScript core stores and strict CI type-checking
 
-- Multi-file tabs and workspace file list
-- Open local text/code files
-- Save the active file to your device
-- Syntax highlighting for Python, JavaScript, TypeScript, C, C++, HTML, CSS, JSON, Java, SQL, and more
-- Dark and light editor themes
-- Automatic layout and cursor position display
-- Keyboard shortcuts: `Ctrl+O` to open and `Ctrl+S` to save
-- Responsive layout for smaller screens
-- Persistent multi-file workspace with automatic browser recovery
-- Rename and duplicate files; close tabs with unsaved-change confirmation
-- Editor preferences for theme, font size, tab size, word wrap, and minimap
-- Command palette, formatting action, and Monaco diagnostics
-- TypeScript workspace contracts with strict CI type-checking
+## C++ project starter
+
+Use **⚡ C++ Project** to add starter files to the workspace:
+
+- `main.cpp` — C++17 starter
+- `Makefile` — `all`, `run`, and `clean` targets
+- `.vscode/tasks.json` — direct g++ build and Make build tasks
+- `.vscode/launch.json` — GDB launch configuration
+- `.vscode/c_cpp_properties.json` — C/C++ IntelliSense defaults
+- `.vscode/extensions.json` — recommended C/C++ and Makefile extensions
+
+VELTRIX is a browser editor, not a compiler. Building and debugging require a local GCC/MinGW-w64 toolchain, GNU Make, and GDB where applicable. Save the generated files into a project folder before opening that folder in desktop VS Code.
 
 ## Run
 
-No build step or package installation is required.
+No build step is required for the static browser prototype.
 
-1. Open a terminal in the VELTRIX project folder.
-2. Start a local web server with `py -m http.server 8000` on Windows, or `python -m http.server 8000` on macOS/Linux.
-3. Open `http://localhost:8000` in a modern browser. Do not open the page directly with `file://`; Monaco needs a web-server origin for its workers.
-4. Keep an internet connection available so Monaco Editor can load from its CDN.
-5. Use **New** or **Open** to start editing.
-6. Use **Save** or `Ctrl+S` to download the current file.
-7. Use **Workspace** to save all open tabs in browser storage, or **Restore** to recover them.
-8. Open **Settings** or press `Ctrl+,` to change editor preferences. Press `F2` to rename the active file.
+1. Start a local web server in the project folder: `py -m http.server 8000` on Windows, or `python -m http.server 8000` on macOS/Linux.
+2. Open `http://localhost:8000` in a modern browser.
+3. Keep an internet connection available: Monaco Editor is currently loaded from a CDN. The VELTRIX file glyphs and theme definitions are local.
+4. Use **New**, **Open**, or **C++ Project** to start.
 
 ## Project structure
 
@@ -45,45 +48,27 @@ VELTRIX/
 ├── veltrix-plus.js
 ├── workspace.js
 ├── editor-tools.js
+├── cpp-project.js
+├── .vscode/
+│   ├── tasks.json
+│   ├── launch.json
+│   ├── c_cpp_properties.json
+│   └── extensions.json
 ├── package.json
 ├── tsconfig.json
 ├── src/
 │   ├── types/
-│   │   └── workspace.ts
 │   └── core/
-│       ├── workspace-store.ts
-│       ├── command-registry.ts
-│       └── preferences-store.ts
-├── .github/workflows/ci.yml
-├── THIRD_PARTY_NOTICES.md
-├── README.md
-└── LICENSE
+└── .github/workflows/
 ```
 
-## Roadmap
-
-- [x] First editor interface
-- [x] Multi-file tabs and local open/save
-- [x] Syntax highlighting and theme toggle
-- [x] Persistent workspace and automatic recovery
-- [x] Editor settings and configurable behavior
-- [x] Rename, duplicate, and safe close actions
-- [x] TypeScript contracts and CI type-checking
-- [ ] Optional desktop shell
-- [ ] Safe, user-controlled run configurations
-
-## License
-
-VELTRIX project files are distributed under the MIT License. See [LICENSE](LICENSE). Third-party components retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-
-## TypeScript development checks
-
-The browser editor remains a no-build static application. TypeScript is used for shared contracts and future-safe interfaces under `src/types/`. To validate those contracts locally:
+## Development checks
 
 ```bash
 npm install
 npm run typecheck
 ```
 
-GitHub Actions runs the same strict TypeScript check on pushes and pull requests. The editor runtime is an independent implementation built on Monaco; it does not copy proprietary Visual Studio Code source files.
+## License
+
+VELTRIX project files are distributed under the MIT License. Third-party components retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
