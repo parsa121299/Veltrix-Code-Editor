@@ -63,3 +63,114 @@ body{background:var(--vscode-bg)}
 .statusbar{background:#007acc;height:22px;min-height:22px;font-size:11px;gap:16px}
 @media(max-width:800px){.workspace{grid-template-columns:42px minmax(0,1fr)}.activity-bar{width:42px}.activity-item{width:42px;height:42px}.sidebar{position:fixed;z-index:110;top:38px;left:42px;bottom:0;width:min(290px,78vw);height:auto;display:flex;visibility:hidden;transform:translateX(-110%);transition:transform .2s,visibility .2s}.workspace{grid-template-columns:42px minmax(0,1fr)}body.sidebar-open .sidebar{visibility:visible;transform:translateX(0)}.window-title{display:none}.app-menu{display:none}.topbar{height:auto}.menubar{padding:0 6px}.top-actions .tool-button{min-width:34px;padding:6px}.bottom-panel{height:120px}.breadcrumbs{padding:0 8px}}
 @media(max-width:480px){.brand{font-size:11px}.brand-icon{display:none}.top-actions{gap:0}.top-actions .tool-button{font-size:11px;padding:5px}.statusbar{gap:8px}.statusbar span:nth-child(4),.statusbar span:nth-child(5){display:none}}
+
+
+/* Operation Risk — VS Code workbench polish */
+:root {
+  --vscode-editor: #1e1e1e;
+  --vscode-panel: #181818;
+  --vscode-sidebar: #252526;
+  --vscode-activity: #333333;
+  --vscode-border: #3c3c3c;
+  --vscode-blue: #007acc;
+}
+html, body, .app { width:100%; min-height:100%; }
+body { overflow:hidden; }
+.app { height:100dvh; min-height:0; }
+.topbar { flex:0 0 38px; }
+.workspace { flex:1; min-height:0; height:calc(100dvh - 60px); }
+.activity-bar { flex:0 0 48px; }
+.sidebar { min-height:0; overflow:auto; }
+.editor-area { min-height:0; overflow:hidden; }
+#editor { min-height:0; }
+.tabs { flex:0 0 35px; }
+.bottom-panel { flex:0 0 150px; overflow:hidden; }
+.bottom-panel.collapsed { flex-basis:34px; }
+.bottom-panel.collapsed .bottom-content { display:none; }
+.statusbar { flex:0 0 22px; }
+.top-actions .tool-button { min-height:28px; }
+.app-menu button:focus-visible,
+.tool-button:focus-visible,
+.activity-item:focus-visible,
+.explorer-actions button:focus-visible,
+.bottom-tabs button:focus-visible {
+  outline:1px solid #fff;
+  outline-offset:-2px;
+}
+.activity-item { position:relative; }
+.activity-item.active::after {
+  content:"";
+  position:absolute;
+  left:0; top:8px; bottom:8px;
+  width:2px; background:#fff;
+}
+.activity-item.active { border-left-color:transparent; }
+#editor .monaco-editor,
+#editor .monaco-editor .overflow-guard { border-radius:0; }
+.bottom-content { overflow:auto; }
+.orientation-gate[hidden] { display:none !important; }
+.orientation-gate {
+  position:fixed; inset:0; z-index:5000;
+  display:grid; place-items:center;
+  padding:24px;
+  background:#1e1e1e;
+  color:#e6e6e6;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+.orientation-card {
+  width:min(390px,100%);
+  padding:28px 24px;
+  border:1px solid #454545;
+  border-radius:8px;
+  background:#252526;
+  text-align:center;
+  box-shadow:0 18px 60px #0008;
+}
+.orientation-symbol {
+  display:inline-grid; place-items:center;
+  width:64px; height:64px; margin-bottom:18px;
+  border:1px solid #555; border-radius:14px;
+  color:#75beff; font-size:34px;
+}
+.orientation-card h2 { margin:0 0 9px; font-size:19px; font-weight:600; }
+.orientation-card p { margin:0 0 20px; color:#b8b8b8; font-size:13px; line-height:1.7; }
+.orientation-actions { display:flex; flex-direction:column; gap:9px; }
+.orientation-actions button {
+  min-height:40px; border:1px solid #0e639c; border-radius:4px;
+  background:#0e639c; color:white; font:13px "Segoe UI",sans-serif;
+  cursor:pointer;
+}
+.orientation-actions button.secondary { background:transparent; border-color:#555; color:#ccc; }
+@media (max-width:800px) and (orientation:landscape) {
+  .topbar { flex-basis:34px; }
+  .menubar { height:34px; padding:0 8px; gap:8px; }
+  .brand { font-size:12px; }
+  .brand-icon { display:grid; width:20px; height:20px; }
+  .app-menu { display:flex; }
+  .app-menu button { padding:4px 5px; font-size:11px; }
+  .window-title { display:none; }
+  .top-actions { gap:2px; }
+  .top-actions .tool-button { min-height:27px; padding:4px 7px; }
+  .workspace { grid-template-columns:42px 220px minmax(0,1fr); height:calc(100dvh - 56px); }
+  .activity-bar { flex-basis:42px; width:42px; padding:4px 0; gap:2px; }
+  .activity-item { width:42px; height:42px; font-size:21px; }
+  .sidebar { position:relative; inset:auto; width:auto; height:auto; visibility:visible; transform:none; }
+  .side-heading { height:32px; }
+  .bottom-panel { flex-basis:100px; }
+  .statusbar { flex-basis:22px; }
+  #editor { min-height:0; }
+}
+@media (max-width:800px) and (orientation:portrait) {
+  .workspace { grid-template-columns:42px minmax(0,1fr); }
+  .activity-bar { width:42px; }
+  .sidebar { position:fixed; }
+  .topbar { flex-basis:38px; }
+  .menubar { height:38px; padding:0 6px; }
+  .app-menu { display:none; }
+  .window-title { display:none; }
+  .brand { font-size:11px; }
+  .brand-icon { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .orientation-card, .orientation-gate { transition:none !important; }
+}
