@@ -4,3 +4,11 @@ body.light{color-scheme:light;--bg:#fff;--title:#f3f3f3;--sidebar:#f3f3f3;--acti
 @media(max-width:760px) and (orientation:portrait){.portrait-notice{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:#151515;color:#eee;text-align:center;padding:25px}.portrait-notice.dismissed{display:none}}
 @media(max-width:520px){.activity-bar{width:42px;flex-basis:42px}.activity-button{width:42px;height:44px}.sidebar{width:190px;flex-basis:190px}.status-right span:nth-child(2),.status-right span:nth-child(3){display:none}.panel-tab:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Workbench layout states and editor loading */
+.sidebar.collapsed{display:none}
+.panel.maximized{height:calc(100% - 22px);flex-basis:calc(100% - 22px)}
+.editor-column:has(.panel.maximized) .editor-wrap{min-height:0;flex:0 0 0}
+#editorFallback{position:absolute;inset:0;display:grid;place-items:center;color:#999;font-size:13px;background:#1e1e1e}
+#editorFallback[hidden]{display:none}
+@media(max-width:760px){.sidebar.collapsed{display:none}.panel.maximized{height:calc(100% - 22px);flex-basis:calc(100% - 22px)}}
