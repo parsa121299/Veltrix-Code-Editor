@@ -16,6 +16,9 @@ $("#newFile").addEventListener("click",()=>{const name=prompt("File name","untit
 $("#openFile").addEventListener("click",()=>$("#filePicker").click());
 $("#filePicker").addEventListener("change",e=>{openFiles(e.target.files);e.target.value=""});
 $("#saveFile").addEventListener("click",save);
+const explorerToggle=$("#mobileExplorerToggle");
+explorerToggle.addEventListener("click",()=>{const opened=document.body.classList.toggle("sidebar-open");explorerToggle.setAttribute("aria-expanded",String(opened));});
+filesHost.addEventListener("click",()=>{document.body.classList.remove("sidebar-open");explorerToggle.setAttribute("aria-expanded","false");});
 $("#themeToggle").addEventListener("click",()=>{const light=document.body.classList.toggle("light");if(editor)monaco.editor.setTheme(light?"vs":"vs-dark")});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="o"){e.preventDefault();$("#filePicker").click()}});
 window.VELTRIX = { get editor(){return editor;}, get models(){return models;}, get active(){return active();}, setActive, createFile, save, notify };
