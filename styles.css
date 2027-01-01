@@ -13,3 +13,31 @@
   .top-actions #vxFormat{display:inline-flex}
 }
 @media(min-width:721px){#mobileExplorerToggle{display:none}}
+
+
+/* VELTRIX mobile-first workspace refinement */
+.side-heading{display:flex;align-items:center;justify-content:space-between}
+.side-close{display:none;border:1px solid var(--line);background:#172338;color:#e8edf8;border-radius:7px;width:32px;height:30px;font-size:21px;line-height:1;cursor:pointer}
+.mobile-backdrop{display:none}
+@media(max-width:720px){
+  .app{min-height:100dvh}
+  .topbar{position:relative;z-index:50;gap:10px;padding:10px 12px}
+  .top-actions{width:100%;display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 7px;scrollbar-width:thin}
+  .top-actions .tool-button{flex:0 0 auto;min-width:42px;padding:9px 11px;font-size:12px;white-space:nowrap}
+  .brand{font-size:14px}
+  .workspace{min-height:calc(100dvh - 112px);grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;z-index:110;top:0;left:0;bottom:0;width:min(300px,86vw);height:100dvh;display:flex;visibility:hidden;transform:translateX(-105%);transition:transform .22s ease,visibility .22s;box-shadow:18px 0 45px #0009;padding-top:calc(18px + env(safe-area-inset-top))}
+  body.sidebar-open .sidebar{visibility:visible;transform:translateX(0)}
+  .side-close{display:inline-grid;place-items:center}
+  .mobile-backdrop{position:fixed;inset:0;z-index:100;border:0;background:#020617a8;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  body.sidebar-open .mobile-backdrop{display:block;opacity:1;visibility:visible}
+  .editor-area{min-height:calc(100dvh - 112px);width:100%;min-width:0}
+  .tabs{flex:0 0 40px}
+  .editor-toolbar{height:32px;padding:0 10px}
+  #editor{flex:1;min-height:55dvh}
+  .statusbar{min-height:26px;height:auto;gap:8px;padding:5px 8px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  .statusbar span{flex:0 0 auto}
+  .toast{right:12px;left:12px;bottom:38px;text-align:center}
+  .top-actions #vxFormat,.top-actions #vxMinimap{display:inline-flex}
+  body.sidebar-open{overflow:hidden}
+}
