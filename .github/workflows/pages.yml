@@ -1,8 +1,8 @@
-name: Deploy VELTRIX to GitHub Pages
+name: Deploy VELTRIX Next to GitHub Pages
 
 on:
   push:
-    branches: [main, Risk]
+    branches: [main, Risk, Veltrix-Next]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,15 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install TypeScript and build VELTRIX
+        run: |
+          npm install
+          npm run typecheck
+          npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -32,7 +41,8 @@ jobs:
       - name: Assemble offline site
         run: |
           mkdir -p site
-          cp index.html styles.css app.js veltrix-plus.js html-tools.js workspace.js cpp-project.js editor-tools.js run.js offline-register.js service-worker.js veltrix-icon.svg manifest.webmanifest site/
+          cp index.html styles.css offline-register.js service-worker.js veltrix-icon.svg manifest.webmanifest site/
+          cp -R dist site/
           cp -R vendor site/
           node scripts/generate-offline-manifest.mjs
           touch site/.nojekyll
