@@ -1,9 +1,9 @@
 name: VELTRIX checks
 on:
   push:
-    branches: [main]
+    branches: [main, Risk, Veltrix-Next]
   pull_request:
-    branches: [main]
+    branches: [main, Risk, Veltrix-Next]
 jobs:
   typecheck:
     runs-on: ubuntu-latest
@@ -14,3 +14,4 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run typecheck
+      - run: npm run build
